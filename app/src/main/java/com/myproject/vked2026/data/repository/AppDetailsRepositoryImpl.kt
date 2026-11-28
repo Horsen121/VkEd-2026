@@ -9,15 +9,12 @@ import com.myproject.vked2026.domain.models.AppDetails
 import com.myproject.vked2026.domain.models.SimilarApp
 import com.myproject.vked2026.domain.repository.AppDetailsRepository
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.Json
-import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
-import retrofit2.Retrofit
-import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import javax.inject.Inject
 
 class AppDetailsRepositoryImpl @Inject constructor(
@@ -27,24 +24,6 @@ class AppDetailsRepositoryImpl @Inject constructor(
     private val appDetailsEntityMapper: AppDetailsEntityMapper,
     private val similarMapper: SimilarAppMapper,
 ): AppDetailsRepository {
-
-//    companion object {
-//        private const val BASE_URL = "http://185.103.109.134/"
-//    }
-
-//    val loggingInterceptor = HttpLoggingInterceptor().apply {
-//        level = HttpLoggingInterceptor.Level.BODY
-//    }
-//    private val client = OkHttpClient.Builder()
-//        .addInterceptor(loggingInterceptor)
-//        .build()
-//    private val retrofit = Retrofit.Builder()
-//        .addConverterFactory(Json.asConverterFactory(contentType = "application/json".toMediaType()))
-//        .baseUrl(BASE_URL)
-//        .client(client)
-//        .build()
-
-//    private val service = retrofit.create(RemoteApi::class.java)
 
     override suspend fun getApps(): Flow<List<AppDetails>> =
         appDetailsDao.getApps().map { entities ->
@@ -78,4 +57,10 @@ class AppDetailsRepositoryImpl @Inject constructor(
 
     override suspend fun getSimilarApps(): List<SimilarApp> =
         api.getSimilarApps().map(similarMapper::toDomain)
+
+    override suspend fun loadRatings(ids: List<String>): Map<String, Float> = coroutineScope {
+        ids.map { id ->
+            async { id to api.getRating(id) }
+        }.awaitAll().toMap()
+    }
 }

@@ -2,9 +2,11 @@ package com.myproject.vked2026.data.datasource.remote
 
 import com.myproject.vked2026.data.dto.AppDetailsDto
 import com.myproject.vked2026.data.dto.SimilarAppDto
+import kotlinx.coroutines.delay
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query
+import kotlin.time.Duration.Companion.milliseconds
 
 interface RemoteApi {
 
@@ -13,6 +15,11 @@ interface RemoteApi {
 
     @GET("{id}")
     suspend fun getAppDetails(@Query("id") id: String): AppDetailsDto
+
+    suspend fun getRating(id: String): Float {
+        delay(1500.milliseconds) // эмуляция сетевого запроса
+        return (30..50).random() / 10f
+    }
 
     suspend fun getSimilarApps(): List<SimilarAppDto> = listOf(
         SimilarAppDto(

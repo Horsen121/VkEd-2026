@@ -25,9 +25,10 @@ data object AppDetailsRoute{ const val ROUTE: String = "AppDetailsRoute" }
 
 @Composable
 fun AppDetailsScreen(
+    onBackClick: () -> Unit,
     onShowcaseAppClick: (String) -> Unit
 ) {
-    val viewModel = hiltViewModel<AppDetailsViewModel>()
+    val viewModel: AppDetailsViewModel = hiltViewModel()
     val state by viewModel.state.collectAsState()
     val events = viewModel.events
 
@@ -68,14 +69,13 @@ fun AppDetailsScreen(
                 AppDetailsContent(
                     content = currentState,
                     onBackClick = {
-                        // TODO: Открыть предыдущий экран через Jetpack Navigation
-                        viewModel.showUnderDevelopmentMessage()
+                        onBackClick()
                     },
                     onShareClick = {
                         viewModel.showUnderDevelopmentMessage()
                     },
                     onInstallClick = {
-                        viewModel.showUnderDevelopmentMessage()
+                        viewModel.onInstallClick()
                     },
                     onReadMoreClick = {
                         viewModel.collapseDescription()

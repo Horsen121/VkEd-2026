@@ -16,6 +16,7 @@ import com.myproject.vked2026.ui.theme.VkEd2026Theme
 @Composable
 fun InstallButton(
     onClick: () -> Unit,
+    installState: InstallState,
     modifier: Modifier = Modifier,
 ) {
     Button(
@@ -24,7 +25,11 @@ fun InstallButton(
         contentPadding = PaddingValues(vertical = 12.dp),
         modifier = modifier,
     ) {
-        Text(text = stringResource(R.string.install))
+        when (installState) {
+            InstallState.Installed -> Text(text = stringResource(R.string.to_uninstall))
+            is InstallState.Installing -> Text(text = stringResource(R.string.installing))
+            InstallState.NotInstalled -> Text(text = stringResource(R.string.to_install))
+        }
     }
 }
 
@@ -34,6 +39,7 @@ private fun Preview() {
     VkEd2026Theme {
         InstallButton(
             onClick = {},
+            installState = InstallState.NotInstalled,
             modifier = Modifier.fillMaxWidth(),
         )
     }

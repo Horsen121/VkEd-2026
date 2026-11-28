@@ -10,6 +10,7 @@ sealed interface AppDetailsState {
     data object Loading : AppDetailsState
     data class Content(
         val appDetails: AppDetails,
+        val installState: InstallState,
         val similarApps: List<SimilarApp>,
         val descriptionCollapsed: Boolean,
         val showcaseApps: List<SimilarApp>,

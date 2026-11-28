@@ -39,9 +39,11 @@ fun AppListScreenRoute(
     onElementClick: (String) -> Unit,
 ) {
     val appItems by viewModel.appItems.collectAsStateWithLifecycle()
+    val appRatings by viewModel.appRatings.collectAsStateWithLifecycle()
 
     AppListScreen(
         appItems,
+        appRatings,
         onElementClick
     )
 }
@@ -49,6 +51,7 @@ fun AppListScreenRoute(
 @Composable
 private fun AppListScreen(
     appItems: List<AppDetails>,
+    ratings: Map<String, Float>,
     onElementClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -60,7 +63,7 @@ private fun AppListScreen(
     ) {
         ToolBar()
 
-        AppList(appItems, onElementClick)
+        AppList(appItems, ratings, onElementClick)
     }
 }
 
@@ -83,6 +86,7 @@ private fun ToolBar(
 @Composable
 private fun AppList(
     data: List<AppDetails>,
+    ratings: Map<String, Float>,
     onElementClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -94,7 +98,7 @@ private fun AppList(
             .padding(8.dp)
     ) {
         items(items = data, key = { it.id }) { app ->
-            AppElement(app, onElementClick)
+            AppElement(app, ratings[app.id] ?: 0f, onElementClick)
         }
     }
 }
@@ -121,7 +125,7 @@ private fun AppListPreview() {
             contentWindowInsets = WindowInsets(left = 16.dp, right = 16.dp, top = 32.dp),
             modifier = Modifier.fillMaxSize()
         ) { _ ->
-            AppList(listOf(), {})
+            AppList(listOf(), emptyMap(),{})
         }
     }
 }
@@ -134,7 +138,7 @@ private fun AppListScreenPreview() {
             contentWindowInsets = WindowInsets(left = 16.dp, right = 16.dp, top = 32.dp),
             modifier = Modifier.fillMaxSize()
         ) { _ ->
-            AppListScreen(emptyList(), onElementClick = {})
+            AppListScreen(emptyList(), emptyMap(), onElementClick = {})
         }
     }
 }

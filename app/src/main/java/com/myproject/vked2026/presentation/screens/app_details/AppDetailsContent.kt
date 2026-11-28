@@ -19,7 +19,6 @@ import com.myproject.vked2026.domain.models.AppDetails
 import com.myproject.vked2026.domain.models.Category
 import com.myproject.vked2026.domain.models.SimilarApp
 import com.myproject.vked2026.ui.theme.VkEd2026Theme
-import kotlin.collections.isNotEmpty
 
 @Composable
 fun AppDetailsContent(
@@ -49,6 +48,7 @@ fun AppDetailsContent(
         Spacer(Modifier.height(16.dp))
         InstallButton(
             onClick = onInstallClick,
+            installState = content.installState,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
@@ -126,6 +126,7 @@ private fun Preview() {
                     )
                 },
                 descriptionCollapsed = false,
+                installState = InstallState.NotInstalled,
                 showcaseApps = List<SimilarApp>(15) { index ->
                     SimilarApp(
                         id = "similar-app-$index",

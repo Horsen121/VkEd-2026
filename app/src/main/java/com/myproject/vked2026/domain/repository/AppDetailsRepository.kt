@@ -8,4 +8,5 @@ interface AppDetailsRepository {
     suspend fun getApps(): Flow<List<AppDetails>>
     suspend fun getAppDetails(id: String): Flow<AppDetails>
     suspend fun getSimilarApps(): List<SimilarApp>
+    suspend fun loadRatings(ids: List<String>): Map<String, Float>
 }

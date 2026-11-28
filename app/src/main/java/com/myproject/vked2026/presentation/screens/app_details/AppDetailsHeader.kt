@@ -49,7 +49,7 @@ fun AppDetailsHeader(
         Spacer(Modifier.width(16.dp))
         Column {
             Text(
-                text = getCategoryText(appDetails.category),
+                text = Category.getCategoryText(appDetails.category),
                 color = MaterialTheme.colorScheme.secondary,
                 fontSize = 12.sp,
             )

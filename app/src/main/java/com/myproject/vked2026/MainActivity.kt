@@ -45,9 +45,14 @@ class MainActivity : ComponentActivity() {
                             arguments = listOf(navArgument("appId") { type = NavType.StringType })
                         ) { navBackStack ->
 //                            val appId = navBackStack.arguments?.getString("appId") ?: ""
-                            AppDetailsScreen {
-                                navController.navigate(AppListRoute.ROUTE)
-                            }
+                            AppDetailsScreen(
+                                onBackClick = {
+                                    navController.popBackStack()
+                                },
+                                onShowcaseAppClick = {
+                                    navController.navigate(AppListRoute.ROUTE)
+                                }
+                            )
                         }
                     }
                 }

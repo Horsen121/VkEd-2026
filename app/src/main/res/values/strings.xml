@@ -7,7 +7,9 @@
     <string name="app_details_age">Возраст</string>
     <string name="app_details_size">Размер</string>
 
-    <string name="install">Установить</string>
+    <string name="to_install">Установить</string>
+    <string name="installing">Отменить</string>
+    <string name="to_uninstall">Удалить</string>
 
     <string name="app_details_screenshots">Скриншоты</string>
 

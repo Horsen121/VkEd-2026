@@ -10,12 +10,14 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.Channel.Factory.BUFFERED
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class AppDetailsViewModel @Inject constructor(
@@ -30,6 +32,7 @@ class AppDetailsViewModel @Inject constructor(
     val events = _events.receiveAsFlow()
 
     private var loadingJob: Job? = null
+    private var installJob: Job? = null
 
     init {
         getAppDetails()
@@ -62,6 +65,7 @@ class AppDetailsViewModel @Inject constructor(
                     val currentState = _state.value
                     _state.value = AppDetailsState.Content(
                         appDetails = appDetails,
+                        installState = InstallState.NotInstalled,
                         similarApps = similarApps,
                         descriptionCollapsed = (currentState as? AppDetailsState.Content)
                             ?.descriptionCollapsed ?: false,
@@ -74,6 +78,55 @@ class AppDetailsViewModel @Inject constructor(
             } catch (e: Exception) {
                 _state.value = AppDetailsState.Error
                 Log.e("AppDetailsViewModel", "Failed to load app details", e)
+            }
+        }
+    }
+
+    fun onInstallClick() {
+        val current = _state.value
+        if (current !is AppDetailsState.Content) return
+
+        installJob?.cancel()
+        _state.update { currentState ->
+            if (currentState is AppDetailsState.Content) {
+                when (current.installState) {
+                    InstallState.Installed -> {
+                        // TODO delete
+                        currentState.copy(installState = InstallState.NotInstalled)
+                    }
+                    is InstallState.Installing -> {
+                        installJob?.cancel()
+                        currentState.copy(installState = InstallState.NotInstalled)
+                    }
+                    InstallState.NotInstalled -> {
+                        installJob = viewModelScope.launch {
+                            emulateInstall()
+                        }
+                        currentState.copy(installState = InstallState.Installing(0))
+                    }
+                }
+            } else {
+                currentState
+            }
+        }
+    }
+
+    private suspend fun emulateInstall() {
+        for (progress in 0..20) {
+            delay(150.milliseconds)
+            _state.update { currentState ->
+                if (currentState is AppDetailsState.Content) {
+                    currentState.copy(installState = InstallState.Installing(progress*5))
+                } else {
+                    currentState
+                }
+            }
+        }
+        _state.update { currentState ->
+            if (currentState is AppDetailsState.Content) {
+                currentState.copy(installState = InstallState.Installed)
+            } else {
+                currentState
             }
         }
     }

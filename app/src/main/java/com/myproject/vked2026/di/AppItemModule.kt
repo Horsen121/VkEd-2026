@@ -13,6 +13,7 @@ import com.myproject.vked2026.domain.repository.AppDetailsRepository
 import com.myproject.vked2026.domain.usecases.GetAppDetailsUseCase
 import com.myproject.vked2026.domain.usecases.GetAppUseCase
 import com.myproject.vked2026.domain.usecases.GetSimilarAppsUseCase
+import com.myproject.vked2026.domain.usecases.LoadRatingsUseCase
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -83,6 +84,11 @@ object AppItemProvidesModule {
     @Provides
     fun getSimilarAppsUseCase(repository: AppDetailsRepository): GetSimilarAppsUseCase {
         return GetSimilarAppsUseCase(repository)
+    }
+
+    @Provides
+    fun loadRatingsUseCase(repository: AppDetailsRepository): LoadRatingsUseCase {
+        return LoadRatingsUseCase(repository)
     }
 
     @Provides
