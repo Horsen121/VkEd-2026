@@ -21,11 +21,11 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import com.myproject.vked2026.R
-import com.myproject.vked2026.domain.models.AppItem
+import com.myproject.vked2026.domain.models.AppDetails
 
 @Composable
 fun AppElement(
-    app: AppItem,
+    app: AppDetails,
     onElementClick: (String) -> Unit,
 ) {
     Row(

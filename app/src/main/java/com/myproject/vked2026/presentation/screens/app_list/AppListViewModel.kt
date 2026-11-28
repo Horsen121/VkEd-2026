@@ -1,9 +1,9 @@
-package com.myproject.vked2026.presentation.viewmodels
+package com.myproject.vked2026.presentation.screens.app_list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.myproject.vked2026.domain.models.AppItem
-import com.myproject.vked2026.domain.usecases.GetAppItemsUseCase
+import com.myproject.vked2026.domain.models.AppDetails
+import com.myproject.vked2026.domain.usecases.GetAppDetailsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,11 +14,11 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AppListViewModel @Inject constructor(
-    private val getAppItemsUseCase: GetAppItemsUseCase
+    private val getAppDetailsUseCase: GetAppDetailsUseCase
 ): ViewModel() {
 
-    private val _appItems = MutableStateFlow<List<AppItem>>( emptyList())
-    val appItems: StateFlow<List<AppItem>> = _appItems.asStateFlow()
+    private val _appItems = MutableStateFlow<List<AppDetails>>( emptyList())
+    val appItems: StateFlow<List<AppDetails>> = _appItems.asStateFlow()
 
     init {
         loadAppItems()
@@ -26,7 +26,7 @@ class AppListViewModel @Inject constructor(
 
     private fun loadAppItems() {
         viewModelScope.launch {
-            val list = getAppItemsUseCase().first()
+            val list = getAppDetailsUseCase().first()
             _appItems.value = list
         }
     }

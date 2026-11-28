@@ -1,4 +1,4 @@
-package com.myproject.vked2026.presentation.screens
+package com.myproject.vked2026.presentation.screens.app_list
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -25,8 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myproject.vked2026.R
-import com.myproject.vked2026.domain.models.AppItem
-import com.myproject.vked2026.presentation.viewmodels.AppListViewModel
+import com.myproject.vked2026.domain.models.AppDetails
 import com.myproject.vked2026.ui.components.AppElement
 import com.myproject.vked2026.ui.theme.VkEd2026Theme
 import kotlinx.serialization.Serializable
@@ -49,7 +48,7 @@ fun AppListScreenRoute(
 
 @Composable
 private fun AppListScreen(
-    appItems: List<AppItem>,
+    appItems: List<AppDetails>,
     onElementClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -83,7 +82,7 @@ private fun ToolBar(
 
 @Composable
 private fun AppList(
-    data: List<AppItem>,
+    data: List<AppDetails>,
     onElementClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
