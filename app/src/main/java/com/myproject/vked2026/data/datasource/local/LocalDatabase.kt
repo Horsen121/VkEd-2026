@@ -4,16 +4,17 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.myproject.vked2026.data.datasource.local.dao.AppItemDao
-import com.myproject.vked2026.data.datasource.local.entity.AppItemEntity
-import com.myproject.vked2026.domain.models.AppItem
+import com.myproject.vked2026.data.datasource.local.dao.AppDetailsDao
+import com.myproject.vked2026.data.datasource.local.entity.AppDetailsEntity
 
 @Database(
-    entities = [AppItemEntity::class ],
+    entities = [
+        AppDetailsEntity::class
+    ],
     version=1
 )
 abstract class LocalDatabase : RoomDatabase() {
-    abstract fun appItemDao(): AppItemDao
+    abstract fun appDetailsDao(): AppDetailsDao
 
     companion object {
         @Volatile

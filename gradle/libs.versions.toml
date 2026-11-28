@@ -13,6 +13,7 @@ hilt = "2.60.1"
 hiltNavigationCompose = "1.4.0"
 okhttp = "5.5.0"
 retrofit = "3.0.0"
+coilCompose = "3.3.0"
 kotlinxSerializationJson = "1.11.0"
 jetbrainsKotlinJvm = "2.4.20"
 junit = "4.13.2"
@@ -61,6 +62,9 @@ retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = 
 retrofit-converter-kotlinx = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version.ref = "retrofit" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 
+coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coilCompose" }
+coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coilCompose" }
+
 # Testing
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -95,6 +99,10 @@ androidx-retrofit = [
     "retrofit",
     "retrofit-converter-kotlinx",
     "kotlinx-serialization-json",
+]
+coil = [
+    "coil-compose",
+    "coil-network-okhttp"
 ]
 
 [plugins]

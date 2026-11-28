@@ -53,4 +53,5 @@ dependencies {
     implementation(libs.bundles.androidx.hilt)
     implementation(libs.bundles.androidx.room)
     implementation(libs.bundles.androidx.retrofit)
+    implementation(libs.bundles.coil)
 }

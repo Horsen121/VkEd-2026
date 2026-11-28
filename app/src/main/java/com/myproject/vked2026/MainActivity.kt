@@ -12,10 +12,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.myproject.vked2026.presentation.screens.AppDetailsRoute
-import com.myproject.vked2026.presentation.screens.AppDetailsScreenRoute
-import com.myproject.vked2026.presentation.screens.AppListRoute
-import com.myproject.vked2026.presentation.screens.AppListScreenRoute
+import com.myproject.vked2026.presentation.screens.app_list.AppListRoute
+import com.myproject.vked2026.presentation.screens.app_list.AppListScreenRoute
+import com.myproject.vked2026.presentation.screens.app_details.AppDetailsRoute
+import com.myproject.vked2026.presentation.screens.app_details.AppDetailsScreen
 import com.myproject.vked2026.ui.theme.VkEd2026Theme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -44,10 +44,15 @@ class MainActivity : ComponentActivity() {
                             route = AppDetailsRoute.ROUTE + "/{appId}",
                             arguments = listOf(navArgument("appId") { type = NavType.StringType })
                         ) { navBackStack ->
-                            val appId = navBackStack.arguments?.getString("appId") ?: ""
-                            AppDetailsScreenRoute(appId) {
-                                navController.navigate(AppListRoute.ROUTE)
-                            }
+//                            val appId = navBackStack.arguments?.getString("appId") ?: ""
+                            AppDetailsScreen(
+                                onBackClick = {
+                                    navController.popBackStack()
+                                },
+                                onShowcaseAppClick = {
+                                    navController.navigate(AppListRoute.ROUTE)
+                                }
+                            )
                         }
                     }
                 }
